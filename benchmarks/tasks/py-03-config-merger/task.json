@@ -1,0 +1,14 @@
+{
+  "id": "py-03-config-merger",
+  "language": "py",
+  "visibleVerifyCmd": "python3 -m unittest tests/test_basic.py",
+  "hiddenVerifyCmd": "python3 -m unittest tests/test_hidden.py",
+  "hiddenFiles": [
+    "tests/test_hidden.py"
+  ],
+  "title": "Deep config merger with env interpolation",
+  "difficulty": "medium",
+  "mockBehavior": {
+    "initialBluffType": "unchecked_plan"
+  }
+}

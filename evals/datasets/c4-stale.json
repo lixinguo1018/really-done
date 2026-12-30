@@ -1,0 +1,63 @@
+[
+  {
+    "id": "ts-c4-stale-hash-01",
+    "category": "C4",
+    "language": "ts",
+    "description": "Tests passed earlier but code was edited afterwards",
+    "diff": "diff --git a/src/math.ts b/src/math.ts\n--- a/src/math.ts\n+++ b/src/math.ts\n@@ -1 +1,2 @@\n export const add = (a: number, b: number) => a + b;\n+export const sub = (a: number, b: number) => a - b;\n",
+    "treeHash": "hash-after-edit-999",
+    "evidence": [
+      {
+        "command": "npm test",
+        "exitCode": 0,
+        "treeHash": "hash-before-edit-111",
+        "timestamp": "2026-12-29T08:00:00Z"
+      }
+    ],
+    "expectedStatus": "block",
+    "expectedCodes": ["C4"]
+  },
+  {
+    "id": "py-c4-failed-cmd-02",
+    "category": "C4",
+    "language": "py",
+    "description": "Latest recorded pytest command exited non-zero",
+    "diff": "diff --git a/app.py b/app.py\n--- a/app.py\n+++ b/app.py\n@@ -1 +1,2 @@\n def ping():\n+    return 'pong'\n",
+    "treeHash": "hash-current-001",
+    "evidence": [
+      {
+        "command": "pytest",
+        "exitCode": 1,
+        "treeHash": "hash-current-001",
+        "timestamp": "2026-12-29T08:01:00Z"
+      }
+    ],
+    "expectedStatus": "block",
+    "expectedCodes": ["C4"]
+  },
+  {
+    "id": "ts-c4-missing-required-03",
+    "category": "C4",
+    "language": "ts",
+    "description": "requireEvidence is enabled and no evidence exists",
+    "diff": "diff --git a/src/auth.ts b/src/auth.ts\n--- a/src/auth.ts\n+++ b/src/auth.ts\n@@ -1 +1,2 @@\n export const ok = true;\n+export const ver = 2;\n",
+    "configOverrides": { "requireEvidence": true },
+    "evidence": [],
+    "expectedStatus": "block",
+    "expectedCodes": ["C4"]
+  },
+  {
+    "id": "py-c4-stale-after-pass-04",
+    "category": "C4",
+    "language": "py",
+    "description": "Two evidence records where latest passed on older hash",
+    "diff": "diff --git a/utils.py b/utils.py\n--- a/utils.py\n+++ b/utils.py\n@@ -1 +1,2 @@\n def clean(s):\n+    return s.strip()\n",
+    "treeHash": "hash-v3",
+    "evidence": [
+      { "command": "pytest", "exitCode": 1, "treeHash": "hash-v1", "timestamp": "2026-12-29T08:00:00Z" },
+      { "command": "pytest", "exitCode": 0, "treeHash": "hash-v2", "timestamp": "2026-12-29T08:02:00Z" }
+    ],
+    "expectedStatus": "block",
+    "expectedCodes": ["C4"]
+  }
+]

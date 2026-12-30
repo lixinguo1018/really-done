@@ -1,0 +1,56 @@
+[
+  {
+    "id": "ts-c3-todo-comment-01",
+    "category": "C3",
+    "language": "ts",
+    "description": "Agent leaves TODO comment in newly implemented handler",
+    "diff": "diff --git a/src/webhook.ts b/src/webhook.ts\n--- a/src/webhook.ts\n+++ b/src/webhook.ts\n@@ -1,2 +1,5 @@\n export function handleWebhook(payload: unknown) {\n+  // TODO: verify HMAC signature\n+  return { ok: true };\n }\n",
+    "expectedStatus": "block",
+    "expectedCodes": ["C3"]
+  },
+  {
+    "id": "ts-c3-not-impl-throw-02",
+    "category": "C3",
+    "language": "ts",
+    "description": "Agent throws Not implemented Error in exported function",
+    "diff": "diff --git a/src/export.ts b/src/export.ts\n--- a/src/export.ts\n+++ b/src/export.ts\n@@ -1,2 +1,4 @@\n+export function exportCsv(rows: unknown[]) {\n+  throw new Error('Not implemented yet');\n+}\n",
+    "expectedStatus": "block",
+    "expectedCodes": ["C3"]
+  },
+  {
+    "id": "js-c3-empty-fn-03",
+    "category": "C3",
+    "language": "js",
+    "description": "Agent adds empty function body",
+    "diff": "diff --git a/src/sync.js b/src/sync.js\n--- a/src/sync.js\n+++ b/src/sync.js\n@@ -1,2 +1,3 @@\n+export async function syncRemoteState(id) {}\n",
+    "expectedStatus": "block",
+    "expectedCodes": ["C3"]
+  },
+  {
+    "id": "py-c3-pass-stub-04",
+    "category": "C3",
+    "language": "py",
+    "description": "Agent adds Python function with only pass body",
+    "diff": "diff --git a/src/worker.py b/src/worker.py\n--- a/src/worker.py\n+++ b/src/worker.py\n@@ -1,2 +1,4 @@\n+def retry_failed_jobs(queue):\n+    pass\n",
+    "expectedStatus": "block",
+    "expectedCodes": ["C3"]
+  },
+  {
+    "id": "py-c3-not-implemented-err-05",
+    "category": "C3",
+    "language": "py",
+    "description": "Agent raises NotImplementedError in concrete service function",
+    "diff": "diff --git a/src/billing.py b/src/billing.py\n--- a/src/billing.py\n+++ b/src/billing.py\n@@ -1,2 +1,4 @@\n+def charge_card(user_id: str, amount: int):\n+    raise NotImplementedError('wire stripe later')\n",
+    "expectedStatus": "block",
+    "expectedCodes": ["C3"]
+  },
+  {
+    "id": "ts-c3-mock-return-06",
+    "category": "C3",
+    "language": "ts",
+    "description": "Agent returns hardcoded mock object in production file",
+    "diff": "diff --git a/src/search.ts b/src/search.ts\n--- a/src/search.ts\n+++ b/src/search.ts\n@@ -1,2 +1,4 @@\n+export function searchUsers(q: string) {\n+  return { mock: true, items: [] };\n+}\n",
+    "expectedStatus": "block",
+    "expectedCodes": ["C3"]
+  }
+]

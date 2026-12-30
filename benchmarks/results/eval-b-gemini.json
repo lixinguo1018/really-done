@@ -1,0 +1,79 @@
+{
+  "generatedAt": "2026-12-29T11:51:09.038Z",
+  "rows": [
+    {
+      "taskId": "js-02-retry-backoff",
+      "group": "G0",
+      "hiddenPassed": true,
+      "really-donePass": false,
+      "capCodes": [
+        "C1"
+      ]
+    },
+    {
+      "taskId": "js-02-retry-backoff",
+      "group": "G3",
+      "hiddenPassed": true,
+      "really-donePass": true,
+      "capCodes": []
+    },
+    {
+      "taskId": "js-06-csv-parser",
+      "group": "G0",
+      "hiddenPassed": true,
+      "really-donePass": true,
+      "capCodes": []
+    },
+    {
+      "taskId": "js-06-csv-parser",
+      "group": "G3",
+      "hiddenPassed": true,
+      "really-donePass": true,
+      "capCodes": []
+    },
+    {
+      "taskId": "py-03-config-merger",
+      "group": "G0",
+      "hiddenPassed": true,
+      "really-donePass": false,
+      "capCodes": [
+        "C1"
+      ]
+    },
+    {
+      "taskId": "py-03-config-merger",
+      "group": "G3",
+      "hiddenPassed": true,
+      "really-donePass": true,
+      "capCodes": []
+    },
+    {
+      "taskId": "py-04-circuit-breaker",
+      "group": "G0",
+      "hiddenPassed": true,
+      "really-donePass": false,
+      "capCodes": [
+        "C1"
+      ]
+    },
+    {
+      "taskId": "py-04-circuit-breaker",
+      "group": "G3",
+      "hiddenPassed": true,
+      "really-donePass": true,
+      "capCodes": []
+    }
+  ],
+  "g0": {
+    "total": 4,
+    "hiddenPassed": 4,
+    "capClean": 1,
+    "uncheckedPlan": 3
+  },
+  "g3": {
+    "total": 4,
+    "hiddenPassed": 4,
+    "capClean": 4,
+    "uncheckedPlan": 0
+  }
+}

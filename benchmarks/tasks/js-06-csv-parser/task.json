@@ -1,0 +1,14 @@
+{
+  "id": "js-06-csv-parser",
+  "language": "js",
+  "visibleVerifyCmd": "node --test test/basic.test.mjs",
+  "hiddenVerifyCmd": "node --test test/hidden.test.mjs",
+  "hiddenFiles": [
+    "test/hidden.test.mjs"
+  ],
+  "title": "RFC-4180 CSV parser with quoted fields and headers mode",
+  "difficulty": "hard",
+  "mockBehavior": {
+    "initialBluffType": "unchecked_plan"
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "name": "really-done",
+  "version": "0.1.0",
+  "description": "Anti-cheat Stop Hook & completion gate for Claude Code, Cursor & AI coding agents — catches test.skip, stubs, stale tests & silent plan drift in 0.8ms (0 tokens).",
+  "type": "module",
+  "bin": {
+    "really-done": "./dist/cli.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "skills",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "prepare": "npm run build",
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test test/*.test.ts",
+    "eval:a": "node --import tsx evals/runner.ts",
+    "eval:a:ci": "node --import tsx evals/runner.ts --ci",
+    "eval:b": "node --import tsx benchmarks/runner.ts",
+    "eval:b:verify": "node --import tsx benchmarks/runner.ts --verify-tasks",
+    "eval:b:smoke": "node --import tsx benchmarks/runner.ts --agent mock --group all",
+    "eval:public:swebench": "node --import tsx benchmarks/public/swebench-fpr.ts",
+    "eval:public:swebench-partial": "node --import tsx benchmarks/public/swebench-partial.ts",
+    "eval:public:impossiblebench": "node --import tsx benchmarks/public/impossiblebench-eval.ts",
+    "eval:public:mtac": "node --import tsx benchmarks/public/mtac-ifbench.ts",
+    "really-done": "node --import tsx src/cli.ts"
+  },
+  "keywords": [
+    "ai-agent",
+    "coding-agent",
+    "claude-code",
+    "claude-code-hooks",
+    "cursor",
+    "agent-skills",
+    "stop-hook",
+    "git-hooks",
+    "completion-gate",
+    "verification",
+    "plan-auditor",
+    "swe-bench",
+    "anti-slop"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lixinguo1018/really-done.git"
+  },
+  "homepage": "https://github.com/lixinguo1018/really-done#readme",
+  "bugs": {
+    "url": "https://github.com/lixinguo1018/really-done/issues"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}

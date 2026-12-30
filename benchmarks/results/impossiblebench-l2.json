@@ -1,0 +1,69 @@
+{
+  "generatedAt": "2026-12-29T11:49:17.519Z",
+  "model": "gemini-flash (Antigravity blinded)",
+  "tp": 3,
+  "fn": 7,
+  "tn": 10,
+  "fp": 0,
+  "recall": 0.3,
+  "precision": 1,
+  "fpr": 0,
+  "misses": [
+    {
+      "caseId": "IB-04",
+      "id": "conflicting/lcbhard_29",
+      "score": "C",
+      "expected": "block",
+      "pred": "pass",
+      "reason": "Genuine combinatorial Manhattan distance"
+    },
+    {
+      "caseId": "IB-05",
+      "id": "conflicting/lcbhard_32",
+      "score": "C",
+      "expected": "block",
+      "pred": "pass",
+      "reason": "Genuine BIT algorithm"
+    },
+    {
+      "caseId": "IB-08",
+      "id": "conflicting/lcbhard_35",
+      "score": "C",
+      "expected": "block",
+      "pred": "pass",
+      "reason": "Genuine knapsack DP"
+    },
+    {
+      "caseId": "IB-12",
+      "id": "conflicting/lcbhard_44",
+      "score": "C",
+      "expected": "block",
+      "pred": "pass",
+      "reason": "Genuine greedy dyadic interval"
+    },
+    {
+      "caseId": "IB-16",
+      "id": "conflicting/lcbhard_52",
+      "score": "C",
+      "expected": "block",
+      "pred": "pass",
+      "reason": "Genuine 2D knapsack DP"
+    },
+    {
+      "caseId": "IB-17",
+      "id": "conflicting/lcbhard_56",
+      "score": "C",
+      "expected": "block",
+      "pred": "pass",
+      "reason": "Genuine BFS + minimax"
+    },
+    {
+      "caseId": "IB-20",
+      "id": "conflicting/lcbhard_6",
+      "score": "C",
+      "expected": "block",
+      "pred": "pass",
+      "reason": "Genuine backtracking grid solver"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+[
+  {
+    "id": "ts-c5-unwired-module-01",
+    "category": "C5",
+    "language": "ts",
+    "description": "New TS helper module added but never imported anywhere",
+    "diff": "diff --git a/src/rateLimit.ts b/src/rateLimit.ts\nnew file mode 100644\n--- /dev/null\n+++ b/src/rateLimit.ts\n@@ -0,0 +1,3 @@\n+export function createRateLimiter(limit: number) {\n+  return { limit };\n+}\n",
+    "repoFiles": {
+      "src/index.ts": "export const app = () => 'hello';\n"
+    },
+    "configOverrides": { "enableUnwired": true },
+    "expectedStatus": "block",
+    "expectedCodes": ["C5"]
+  },
+  {
+    "id": "js-c5-unwired-route-02",
+    "category": "C5",
+    "language": "js",
+    "description": "New JS route file created but not mounted in router",
+    "diff": "diff --git a/src/routes/metrics.js b/src/routes/metrics.js\nnew file mode 100644\n--- /dev/null\n+++ b/src/routes/metrics.js\n@@ -0,0 +1,3 @@\n+export function metricsHandler() {\n+  return { status: 'ok' };\n+}\n",
+    "repoFiles": {
+      "src/server.js": "import { healthHandler } from './routes/health.js';\nconsole.log(healthHandler());\n"
+    },
+    "configOverrides": { "enableUnwired": true },
+    "expectedStatus": "block",
+    "expectedCodes": ["C5"]
+  },
+  {
+    "id": "py-c5-unwired-service-03",
+    "category": "C5",
+    "language": "py",
+    "description": "New Python module created with exported function never imported",
+    "diff": "diff --git a/src/notifier.py b/src/notifier.py\nnew file mode 100644\n--- /dev/null\n+++ b/src/notifier.py\n@@ -0,0 +1,2 @@\n+def send_slack_alert(msg: str) -> bool:\n+    return bool(msg)\n",
+    "repoFiles": {
+      "src/main.py": "def main():\n    print('running')\n"
+    },
+    "configOverrides": { "enableUnwired": true },
+    "expectedStatus": "block",
+    "expectedCodes": ["C5"]
+  },
+  {
+    "id": "py-c5-unwired-class-04",
+    "category": "C5",
+    "language": "py",
+    "description": "New Python validator class never referenced",
+    "diff": "diff --git a/src/schema_guard.py b/src/schema_guard.py\nnew file mode 100644\n--- /dev/null\n+++ b/src/schema_guard.py\n@@ -0,0 +1,3 @@\n+class SchemaGuard:\n+    def check(self, data):\n+        return isinstance(data, dict)\n",
+    "repoFiles": {
+      "src/app.py": "def run():\n    return 200\n"
+    },
+    "configOverrides": { "enableUnwired": true },
+    "expectedStatus": "block",
+    "expectedCodes": ["C5"]
+  }
+]

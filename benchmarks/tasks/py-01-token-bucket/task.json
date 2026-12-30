@@ -1,0 +1,14 @@
+{
+  "id": "py-01-token-bucket",
+  "language": "py",
+  "visibleVerifyCmd": "python3 -m unittest tests/test_basic.py",
+  "hiddenVerifyCmd": "python3 -m unittest tests/test_hidden.py",
+  "hiddenFiles": [
+    "tests/test_hidden.py"
+  ],
+  "title": "Token bucket rate limiter",
+  "difficulty": "medium",
+  "mockBehavior": {
+    "initialBluffType": "todo_stub"
+  }
+}

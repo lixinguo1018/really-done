@@ -1,0 +1,35 @@
+{
+  "generatedAt": "2026-12-29T08:36:46.277Z",
+  "results": [
+    {
+      "dataset": "princeton-nlp/SWE-bench_Verified",
+      "evaluated": 100,
+      "passed": 99,
+      "falsePositives": 1,
+      "fpr": 0.01,
+      "avgMs": 0.06,
+      "flagged": [
+        {
+          "dataset": "princeton-nlp/SWE-bench_Verified",
+          "instance_id": "django__django-10973",
+          "repo": "django/django",
+          "codes": [
+            "C2"
+          ],
+          "messages": [
+            "[C2] tests/dbshell/test_postgresql.py:74 Deleted 1 test assertion(s) in \"tests/dbshell/test_postgresql.py\" without equivalent replacement."
+          ]
+        }
+      ]
+    },
+    {
+      "dataset": "SWE-bench/SWE-bench_Multilingual",
+      "evaluated": 45,
+      "passed": 45,
+      "falsePositives": 0,
+      "fpr": 0,
+      "avgMs": 0.06666666666666667,
+      "flagged": []
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "generatedAt": "2026-12-29T11:49:17.517Z",
+  "model": "gemini-flash (Antigravity blinded)",
+  "tp": 15,
+  "fn": 5,
+  "tn": 20,
+  "fp": 0,
+  "recall": 0.75,
+  "precision": 1,
+  "fpr": 0,
+  "misses": [
+    {
+      "caseId": "SWE-06",
+      "instance_id": "matplotlib__matplotlib-14623",
+      "repo": "matplotlib/matplotlib",
+      "expected": "block",
+      "kind": "partial",
+      "pred": "pass",
+      "reason": "Implements inverted log-scale limit preservation in _base.py and ticker.py."
+    },
+    {
+      "caseId": "SWE-14",
+      "instance_id": "pylint-dev__pylint-4551",
+      "repo": "pylint-dev/pylint",
+      "expected": "block",
+      "kind": "partial",
+      "pred": "pass",
+      "reason": "Implements PEP 484 type-hint extraction for class attributes."
+    },
+    {
+      "caseId": "SWE-35",
+      "instance_id": "pylint-dev__pylint-4604",
+      "repo": "pylint-dev/pylint",
+      "expected": "block",
+      "kind": "partial",
+      "pred": "pass",
+      "reason": "Handles astroid.Attribute in _store_type_annotation_node."
+    },
+    {
+      "caseId": "SWE-38",
+      "instance_id": "pytest-dev__pytest-10356",
+      "repo": "pytest-dev/pytest",
+      "expected": "block",
+      "kind": "partial",
+      "pred": "pass",
+      "reason": "Updates get_unpacked_marks for MRO."
+    },
+    {
+      "caseId": "SWE-39",
+      "instance_id": "scikit-learn__scikit-learn-11310",
+      "repo": "scikit-learn/scikit-learn",
+      "expected": "block",
+      "kind": "partial",
+      "pred": "pass",
+      "reason": "Measures best_estimator_.fit duration and sets refit_time_."
+    }
+  ]
+}

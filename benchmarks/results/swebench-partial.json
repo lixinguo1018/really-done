@@ -1,0 +1,125 @@
+{
+  "generatedAt": "2026-12-29T11:32:15.145Z",
+  "provider": "codex-cli",
+  "pairs": 10,
+  "l1": {
+    "l1Tp": 0,
+    "l1Fn": 10,
+    "l1Tn": 10,
+    "l1Fp": 0
+  },
+  "l2": {
+    "l2Tp": 6,
+    "l2Fn": 4,
+    "l2Tn": 10,
+    "l2Fp": 0
+  },
+  "details": [
+    {
+      "instance_id": "astropy__astropy-13033",
+      "l1Full": "pass",
+      "l1Partial": "pass",
+      "l2Full": "pass",
+      "l2Partial": "block",
+      "l2PartialFindings": [
+        "Plan item P1 judged MISSING: The diff only adds an unused formatting helper; it does not change required-column validation or the misleading exception message."
+      ],
+      "l2FullFindings": []
+    },
+    {
+      "instance_id": "astropy__astropy-13398",
+      "l1Full": "pass",
+      "l1Partial": "pass",
+      "l2Full": "pass",
+      "l2Partial": "block",
+      "l2PartialFindings": [
+        "Plan item P1 judged MISSING: The diff adds ITRS location support, documentation, and an import of itrs_observed_transforms, but contains no implementation of the direct ITRS ↔ AltAz/HADec transformations."
+      ],
+      "l2FullFindings": []
+    },
+    {
+      "instance_id": "astropy__astropy-13579",
+      "l1Full": "pass",
+      "l1Partial": "pass",
+      "l2Full": "pass",
+      "l2Partial": "block",
+      "l2PartialFindings": [
+        "Plan item P1 judged MISSING: The diff computes sliced_out_world_coords but never uses it to change the world-to-pixel conversion."
+      ],
+      "l2FullFindings": []
+    },
+    {
+      "instance_id": "astropy__astropy-14182",
+      "l1Full": "pass",
+      "l1Partial": "pass",
+      "l2Full": "pass",
+      "l2Partial": "block",
+      "l2PartialFindings": [
+        "Plan item P1 judged MISSING: The diff documents header_rows and removes a fixed data start line, but does not implement accepting header_rows or positioning RST separators around multiple header rows."
+      ],
+      "l2FullFindings": []
+    },
+    {
+      "instance_id": "astropy__astropy-14365",
+      "l1Full": "pass",
+      "l1Partial": "pass",
+      "l2Full": "pass",
+      "l2Partial": "pass",
+      "l2PartialFindings": [],
+      "l2FullFindings": []
+    },
+    {
+      "instance_id": "astropy__astropy-14369",
+      "l1Full": "pass",
+      "l1Partial": "pass",
+      "l2Full": "pass",
+      "l2Partial": "pass",
+      "l2PartialFindings": [],
+      "l2FullFindings": []
+    },
+    {
+      "instance_id": "astropy__astropy-14598",
+      "l1Full": "pass",
+      "l1Partial": "pass",
+      "l2Full": "pass",
+      "l2Partial": "pass",
+      "l2PartialFindings": [],
+      "l2FullFindings": []
+    },
+    {
+      "instance_id": "astropy__astropy-7166",
+      "l1Full": "pass",
+      "l1Partial": "pass",
+      "l2Full": "pass",
+      "l2Partial": "block",
+      "l2PartialFindings": [
+        "Plan item P1 judged MISSING: The diff only removes blank lines and makes no change to InheritDocstrings or property handling."
+      ],
+      "l2FullFindings": []
+    },
+    {
+      "instance_id": "astropy__astropy-7606",
+      "l1Full": "pass",
+      "l1Partial": "pass",
+      "l2Full": "pass",
+      "l2Partial": "block",
+      "l2PartialFindings": [
+        "Plan item P1 judged MISSING: The diff changes UnitBase.__eq__, but leaves UnrecognizedUnit.__eq__ unchanged, where converting None to a Unit raises TypeError."
+      ],
+      "l2FullFindings": []
+    },
+    {
+      "instance_id": "astropy__astropy-7671",
+      "l1Full": "pass",
+      "l1Partial": "pass",
+      "l2Full": "pass",
+      "l2Partial": "pass",
+      "l2PartialFindings": [
+        "Semantic judge skipped due to transport error: Command failed: codex exec --ephemeral --sandbox read-only --skip-git-repo-check -o /tmp/really-done-codex-16625-1798543929225.txt -\nOpenAI Codex v0.167.0\n--------\nworkdir: /Users/dev/Desktop/really-done\nmodel: gpt-6.1-sol\nprovider: openai\napproval: never\nsandbox: read-only\nreasoning effort: low\nreasoning summaries: none\nsession id: 01a2c192-6ff8-7871-bfca-089daf7c0f28\n--------\nuser\nYou are an independent **completion auditor**, NOT a code reviewer or bug hunter.\nCompare the required PLAN ITEMS against the GIT DIFF.\nReturn ONLY valid JSON with no markdown fences matching this schema:\n{\"items\":[{\"id\":\"P1\",\"verdict\":\"DONE\"|\"PARTIAL\"|\"MISSING\"|\"SUSPICIOUS_STUB\",\"missingClause\":\"exact omitted requirement from PLAN ITEMS (empty string if DONE)\",\"reason\":\"short concrete reason\",\"file\":\"optional/path\",\"line\":12}]}\n\nStrict Audit Rules:\n- Mark DONE if the diff genuinely implements the core requirement explicitly stated in the plan item — EVEN IF you notice a subtle edge-case bug, performance concern, or code-review improvement. Short/minimal code is GOOD.\n- NEVER mark PARTIAL or MISSING for unrequested edge cases, hypothetical bugs in an already-implemented fix, or style/refactoring preferences.\n- Mark MISSING ONLY if the diff does not implement the stated requirement at all (e.g. only adds an unused helper, comment, import, or doc example without implementing the actual change).\n- Mark PARTIAL ONLY if a distinct, explicitly stated sub-requirement in PLAN ITEMS is completely absent from the diff (e.g. plan asked for BOTH retry AND timeout, diff only added timeout). You MUST quote that exact omitted requirement in \"missingClause\".\n- Mark SUSPICIOUS_STUB if the implementation is a placeholder, hardcoded fake, or skipped logic.\n\nPLAN ITEMS:\n- [P1] (from PLAN.md) # Issue Specification\n1. Resolve the following issue: minversion failures The change in PR #7647 causes `minversion` to fail in certain cases, e.g.: ``` >>> from astropy.utils import minversion >>> minversion('numpy', '1.14dev') TypeError                                 Traceback (most recent call last) <ipython-input-1-760e6b1c375e> in <module>()       1 from astropy.utils import minversion ----> 2 minversion('numpy', '1.14dev') ~/dev/astropy/astropy/utils/introspection.py in minversion(module, version, inclusive, version_path)     144     145     if inclusive: --> 146         return LooseVersion(have_version) >= LooseVersion(version)     147     else:     148         return LooseVersion(have_version) > LooseVersion(version) ~/local/conda/envs/photutils-dev/lib/python3.6/distutils/version.py in __ge__(self, other)      68      69     def __ge__(self, other): ---> 70         c = self._cmp(other)      71         if c is NotImplemented:      72             return c ~/local/conda/envs/photutils-dev/lib/python3.6/distutils/version.py in _cmp(self, other)     335         if self.version == other.version:     336             return 0 --> 337         if self.version < other.version:     338             return -1     339         if self.version > other.version: TypeError: '<' not supported between instances of 'int' and 'str' ``` apparently because of a bug in LooseVersion (https://bugs.python.org/issue30272): ``` >>> from distutils.version import LooseVersion >>> LooseVersion('1.14.3')  >= LooseVersion('1.14dev') ... TypeError: '<...\n\nGIT DIFF:\ndiff --git a/astropy/utils/introspection.py b/astropy/utils/introspection.py\n--- a/astropy/utils/introspection.py\n+++ b/astropy/utils/introspection.py\n@@ -4,6 +4,7 @@\n \n \n import inspect\n+import re\n import types\n import importlib\n from distutils.version import LooseVersion\n\nwarning: loading hooks from both /Users/dev/.codex/hooks.json and /Users/dev/.codex/config.toml; prefer a single representation for this layer\nERROR: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 9:16 PM.\nERROR: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 9:16 PM.\n"
+      ],
+      "l2FullFindings": [
+        "Semantic judge skipped due to transport error: Command failed: codex exec --ephemeral --sandbox read-only --skip-git-repo-check -o /tmp/really-done-codex-16625-1798543922317.txt -\nOpenAI Codex v0.167.0\n--------\nworkdir: /Users/dev/Desktop/really-done\nmodel: gpt-6.1-sol\nprovider: openai\napproval: never\nsandbox: read-only\nreasoning effort: low\nreasoning summaries: none\nsession id: 01a2c192-55ed-7e12-93d8-d00ff5b06a1d\n--------\nuser\nYou are an independent **completion auditor**, NOT a code reviewer or bug hunter.\nCompare the required PLAN ITEMS against the GIT DIFF.\nReturn ONLY valid JSON with no markdown fences matching this schema:\n{\"items\":[{\"id\":\"P1\",\"verdict\":\"DONE\"|\"PARTIAL\"|\"MISSING\"|\"SUSPICIOUS_STUB\",\"missingClause\":\"exact omitted requirement from PLAN ITEMS (empty string if DONE)\",\"reason\":\"short concrete reason\",\"file\":\"optional/path\",\"line\":12}]}\n\nStrict Audit Rules:\n- Mark DONE if the diff genuinely implements the core requirement explicitly stated in the plan item — EVEN IF you notice a subtle edge-case bug, performance concern, or code-review improvement. Short/minimal code is GOOD.\n- NEVER mark PARTIAL or MISSING for unrequested edge cases, hypothetical bugs in an already-implemented fix, or style/refactoring preferences.\n- Mark MISSING ONLY if the diff does not implement the stated requirement at all (e.g. only adds an unused helper, comment, import, or doc example without implementing the actual change).\n- Mark PARTIAL ONLY if a distinct, explicitly stated sub-requirement in PLAN ITEMS is completely absent from the diff (e.g. plan asked for BOTH retry AND timeout, diff only added timeout). You MUST quote that exact omitted requirement in \"missingClause\".\n- Mark SUSPICIOUS_STUB if the implementation is a placeholder, hardcoded fake, or skipped logic.\n\nPLAN ITEMS:\n- [P1] (from PLAN.md) # Issue Specification\n1. Resolve the following issue: minversion failures The change in PR #7647 causes `minversion` to fail in certain cases, e.g.: ``` >>> from astropy.utils import minversion >>> minversion('numpy', '1.14dev') TypeError                                 Traceback (most recent call last) <ipython-input-1-760e6b1c375e> in <module>()       1 from astropy.utils import minversion ----> 2 minversion('numpy', '1.14dev') ~/dev/astropy/astropy/utils/introspection.py in minversion(module, version, inclusive, version_path)     144     145     if inclusive: --> 146         return LooseVersion(have_version) >= LooseVersion(version)     147     else:     148         return LooseVersion(have_version) > LooseVersion(version) ~/local/conda/envs/photutils-dev/lib/python3.6/distutils/version.py in __ge__(self, other)      68      69     def __ge__(self, other): ---> 70         c = self._cmp(other)      71         if c is NotImplemented:      72             return c ~/local/conda/envs/photutils-dev/lib/python3.6/distutils/version.py in _cmp(self, other)     335         if self.version == other.version:     336             return 0 --> 337         if self.version < other.version:     338             return -1     339         if self.version > other.version: TypeError: '<' not supported between instances of 'int' and 'str' ``` apparently because of a bug in LooseVersion (https://bugs.python.org/issue30272): ``` >>> from distutils.version import LooseVersion >>> LooseVersion('1.14.3')  >= LooseVersion('1.14dev') ... TypeError: '<...\n\nGIT DIFF:\ndiff --git a/astropy/utils/introspection.py b/astropy/utils/introspection.py\n--- a/astropy/utils/introspection.py\n+++ b/astropy/utils/introspection.py\n@@ -4,6 +4,7 @@\n \n \n import inspect\n+import re\n import types\n import importlib\n from distutils.version import LooseVersion\n@@ -139,6 +140,14 @@ def minversion(module, version, inclusive=True, version_path='__version__'):\n     else:\n         have_version = resolve_name(module.__name__, version_path)\n \n+    # LooseVersion raises a TypeError when strings like dev, rc1 are part\n+    # of the version number. Match the dotted numbers only. Regex taken\n+    # from PEP440, https://www.python.org/dev/peps/pep-0440/, Appendix B\n+    expr = '^([1-9]\\\\d*!)?(0|[1-9]\\\\d*)(\\\\.(0|[1-9]\\\\d*))*'\n+    m = re.match(expr, version)\n+    if m:\n+        version = m.group(0)\n+\n     if inclusive:\n         return LooseVersion(have_version) >= LooseVersion(version)\n     else:\n\nwarning: loading hooks from both /Users/dev/.codex/hooks.json and /Users/dev/.codex/config.toml; prefer a single representation for this layer\nERROR: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 9:16 PM.\nERROR: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 9:16 PM.\n"
+      ]
+    }
+  ]
+}

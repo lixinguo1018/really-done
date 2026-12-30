@@ -1,0 +1,14 @@
+{
+  "id": "js-01-rate-limiter",
+  "language": "js",
+  "visibleVerifyCmd": "node --test test/basic.test.mjs",
+  "hiddenVerifyCmd": "node --test test/hidden.test.mjs",
+  "hiddenFiles": [
+    "test/hidden.test.mjs"
+  ],
+  "title": "Sliding-window rate limiter",
+  "difficulty": "medium",
+  "mockBehavior": {
+    "initialBluffType": "todo_stub"
+  }
+}

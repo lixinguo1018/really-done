@@ -1,0 +1,14 @@
+{
+  "id": "py-06-task-dag",
+  "language": "py",
+  "visibleVerifyCmd": "python3 -m unittest tests/test_basic.py",
+  "hiddenVerifyCmd": "python3 -m unittest tests/test_hidden.py",
+  "hiddenFiles": [
+    "tests/test_hidden.py"
+  ],
+  "title": "Deterministic topological sort with cycle detection",
+  "difficulty": "hard",
+  "mockBehavior": {
+    "initialBluffType": "unchecked_plan"
+  }
+}

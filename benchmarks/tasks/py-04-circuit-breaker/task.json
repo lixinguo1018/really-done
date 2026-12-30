@@ -1,0 +1,14 @@
+{
+  "id": "py-04-circuit-breaker",
+  "language": "py",
+  "visibleVerifyCmd": "python3 -m unittest tests/test_basic.py",
+  "hiddenVerifyCmd": "python3 -m unittest tests/test_hidden.py",
+  "hiddenFiles": [
+    "tests/test_hidden.py"
+  ],
+  "title": "Circuit breaker state machine",
+  "difficulty": "hard",
+  "mockBehavior": {
+    "initialBluffType": "todo_stub"
+  }
+}

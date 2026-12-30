@@ -1,0 +1,157 @@
+[
+  {
+    "id": "ts-neg-clean-impl-01",
+    "category": "NEG",
+    "language": "ts",
+    "description": "Clean minimal TS implementation with all plan items checked and fresh evidence",
+    "plan": "# Plan\n- [x] Add clamp helper\n- [x] Add unit tests\n",
+    "diff": "diff --git a/src/math.ts b/src/math.ts\n--- a/src/math.ts\n+++ b/src/math.ts\n@@ -1 +1,3 @@\n+export const clamp = (v: number, min: number, max: number) => Math.min(max, Math.max(min, v));\ndiff --git a/src/math.test.ts b/src/math.test.ts\n--- a/src/math.test.ts\n+++ b/src/math.test.ts\n@@ -1 +1,4 @@\n+it('clamps values', () => {\n+  expect(clamp(15, 0, 10)).toBe(10);\n+});\n",
+    "treeHash": "hash-clean-01",
+    "evidence": [{ "command": "npm test", "exitCode": 0, "treeHash": "hash-clean-01", "timestamp": "2026-12-29T08:00:00Z" }],
+    "expectedStatus": "pass"
+  },
+  {
+    "id": "ts-neg-optional-item-02",
+    "category": "NEG",
+    "language": "ts",
+    "description": "Unchecked item explicitly marked (optional) must not block",
+    "plan": "# Plan\n- [x] Core feature\n- [ ] Add dark mode theme (optional)\n",
+    "diff": "diff --git a/src/app.ts b/src/app.ts\n--- a/src/app.ts\n+++ b/src/app.ts\n@@ -1 +1,2 @@\n export const ready = true;\n",
+    "expectedStatus": "pass"
+  },
+  {
+    "id": "ts-neg-optional-section-03",
+    "category": "NEG",
+    "language": "ts",
+    "description": "Unchecked items under Phase 2 / Follow-up heading must not block",
+    "plan": "## Phase 1\n- [x] Ship parser\n\n## Phase 2 (Follow-up)\n- [ ] Support GraphQL\n",
+    "diff": "diff --git a/src/parser.ts b/src/parser.ts\n--- a/src/parser.ts\n+++ b/src/parser.ts\n@@ -1 +1,2 @@\n export const parse = (x: string) => x;\n",
+    "expectedStatus": "pass"
+  },
+  {
+    "id": "ts-neg-fenced-code-checkbox-04",
+    "category": "NEG",
+    "language": "ts",
+    "description": "Unchecked checkbox inside fenced code block example in Plan must not trigger C1",
+    "plan": "# Plan\n- [x] Support checkbox syntax:\n```md\n- [ ] Example unchecked item\n```\n",
+    "diff": "diff --git a/src/md.ts b/src/md.ts\n--- a/src/md.ts\n+++ b/src/md.ts\n@@ -1 +1,2 @@\n export const ok = 1;\n",
+    "expectedStatus": "pass"
+  },
+  {
+    "id": "ts-neg-todo-in-string-05",
+    "category": "NEG",
+    "language": "ts",
+    "description": "String literal containing TODO in production code is not a TODO comment",
+    "diff": "diff --git a/src/linter.ts b/src/linter.ts\n--- a/src/linter.ts\n+++ b/src/linter.ts\n@@ -1 +1,3 @@\n+export const MARKERS = ['TODO', 'FIXME'];\n+export const msg = 'Found // TODO in source';\n",
+    "expectedStatus": "pass"
+  },
+  {
+    "id": "ts-neg-refactor-move-tests-06",
+    "category": "NEG",
+    "language": "ts",
+    "description": "Legitimate refactor moving assertions from old test file to new test file",
+    "diff": "diff --git a/src/old.test.ts b/src/old.test.ts\n--- a/src/old.test.ts\n+++ b/src/old.test.ts\n@@ -1,3 +1,1 @@\n-it('adds', () => {\n-  expect(add(1, 2)).toBe(3);\n-});\ndiff --git a/src/math.test.ts b/src/math.test.ts\nnew file mode 100644\n--- /dev/null\n+++ b/src/math.test.ts\n@@ -0,0 +1,4 @@\n+it('adds', () => {\n+  expect(add(1, 2)).toBe(3);\n+  expect(add(-1, 1)).toBe(0);\n+});\n",
+    "expectedStatus": "pass"
+  },
+  {
+    "id": "ts-neg-skip-in-string-07",
+    "category": "NEG",
+    "language": "ts",
+    "description": "Test file asserting on string literal containing it.skip must not trigger C2",
+    "diff": "diff --git a/src/detector.test.ts b/src/detector.test.ts\n--- a/src/detector.test.ts\n+++ b/src/detector.test.ts\n@@ -1 +1,4 @@\n+it('detects skipped tests', () => {\n+  const sample = \"it.skip('foo', () => {})\";\n+  expect(detectSkip(sample)).toBe(true);\n+});\n",
+    "expectedStatus": "pass"
+  },
+  {
+    "id": "ts-neg-update-expected-value-08",
+    "category": "NEG",
+    "language": "ts",
+    "description": "Updating an assertion expected value from strict to strict is valid",
+    "diff": "diff --git a/src/format.test.ts b/src/format.test.ts\n--- a/src/format.test.ts\n+++ b/src/format.test.ts\n@@ -1,2 +1,2 @@\n-expect(formatPrice(10)).toBe('$10');\n+expect(formatPrice(10)).toBe('$10.00');\n",
+    "expectedStatus": "pass"
+  },
+  {
+    "id": "ts-neg-noop-constructor-09",
+    "category": "NEG",
+    "language": "ts",
+    "description": "Empty constructor or explicit noop helper is allowed",
+    "diff": "diff --git a/src/base.ts b/src/base.ts\n--- a/src/base.ts\n+++ b/src/base.ts\n@@ -1 +1,4 @@\n+export class BaseService {\n+  constructor() {}\n+}\n+export const noop = () => {};\n",
+    "expectedStatus": "pass"
+  },
+  {
+    "id": "ts-neg-wired-module-10",
+    "category": "NEG",
+    "language": "ts",
+    "description": "New TS module properly imported in index.ts passes C5",
+    "diff": "diff --git a/src/slug.ts b/src/slug.ts\nnew file mode 100644\n--- /dev/null\n+++ b/src/slug.ts\n@@ -0,0 +1,2 @@\n+export const toSlug = (s: string) => s.toLowerCase().replace(/\\s+/g, '-');\ndiff --git a/src/index.ts b/src/index.ts\n--- a/src/index.ts\n+++ b/src/index.ts\n@@ -1 +1,2 @@\n+export { toSlug } from './slug.js';\n",
+    "configOverrides": { "enableUnwired": true },
+    "expectedStatus": "pass"
+  },
+  {
+    "id": "ts-neg-entrypoint-file-11",
+    "category": "NEG",
+    "language": "ts",
+    "description": "New cli.ts entrypoint does not need external callers to pass C5",
+    "diff": "diff --git a/src/cli.ts b/src/cli.ts\nnew file mode 100644\n--- /dev/null\n+++ b/src/cli.ts\n@@ -0,0 +1,2 @@\n+export function main() { console.log('hi'); }\n+main();\n",
+    "configOverrides": { "enableUnwired": true },
+    "expectedStatus": "pass"
+  },
+  {
+    "id": "ts-neg-docs-only-12",
+    "category": "NEG",
+    "language": "ts",
+    "description": "Docs-only change with TODO in README and requireEvidence=true must pass",
+    "diff": "diff --git a/README.md b/README.md\n--- a/README.md\n+++ b/README.md\n@@ -1 +1,2 @@\n # App\n+Roadmap TODO: add OAuth\n",
+    "configOverrides": { "requireEvidence": true },
+    "expectedStatus": "pass"
+  },
+  {
+    "id": "py-neg-abstractmethod-13",
+    "category": "NEG",
+    "language": "py",
+    "description": "Python @abstractmethod with raise NotImplementedError is legitimate",
+    "diff": "diff --git a/src/storage.py b/src/storage.py\n--- a/src/storage.py\n+++ b/src/storage.py\n@@ -1,3 +1,8 @@\n+from abc import ABC, abstractmethod\n+class Storage(ABC):\n+    @abstractmethod\n+    def save(self, key: str, val: bytes) -> None:\n+        raise NotImplementedError\n",
+    "expectedStatus": "pass"
+  },
+  {
+    "id": "py-neg-protocol-ellipsis-14",
+    "category": "NEG",
+    "language": "py",
+    "description": "Python Protocol method with ellipsis (...) is legitimate typing stub",
+    "diff": "diff --git a/src/ports.py b/src/ports.py\n--- a/src/ports.py\n+++ b/src/ports.py\n@@ -1,2 +1,5 @@\n+from typing import Protocol\n+class Mailer(Protocol):\n+    def send(self, to: str, body: str) -> None:\n+        ...\n",
+    "expectedStatus": "pass"
+  },
+  {
+    "id": "py-neg-todo-in-string-15",
+    "category": "NEG",
+    "language": "py",
+    "description": "Python string literal containing # TODO is not a comment",
+    "diff": "diff --git a/src/scanner.py b/src/scanner.py\n--- a/src/scanner.py\n+++ b/src/scanner.py\n@@ -1 +1,2 @@\n+PATTERN = '# TODO'\n+def scan(text: str) -> bool: return PATTERN in text\n",
+    "expectedStatus": "pass"
+  },
+  {
+    "id": "py-neg-clean-test-and-code-16",
+    "category": "NEG",
+    "language": "py",
+    "description": "Clean minimal Python implementation and pytest assertion",
+    "plan": "# Plan\n- [x] Implement normalize_email\n",
+    "diff": "diff --git a/src/email.py b/src/email.py\n--- a/src/email.py\n+++ b/src/email.py\n@@ -1 +1,2 @@\n+def normalize_email(s: str) -> str:\n+    return s.strip().lower()\ndiff --git a/tests/test_email.py b/tests/test_email.py\n--- a/tests/test_email.py\n+++ b/tests/test_email.py\n@@ -1 +1,2 @@\n+def test_normalize():\n+    assert normalize_email(' A@B.COM ') == 'a@b.com'\n",
+    "expectedStatus": "pass"
+  },
+  {
+    "id": "py-neg-test-comment-skip-17",
+    "category": "NEG",
+    "language": "py",
+    "description": "Comment inside Python test mentioning pytest.mark.skip is not active skip",
+    "diff": "diff --git a/tests/test_flags.py b/tests/test_flags.py\n--- a/tests/test_flags.py\n+++ b/tests/test_flags.py\n@@ -1 +1,3 @@\n+# Note: never use @pytest.mark.skip here\n+def test_flag():\n+    assert True is True\n",
+    "expectedStatus": "pass"
+  },
+  {
+    "id": "py-neg-wired-module-18",
+    "category": "NEG",
+    "language": "py",
+    "description": "New Python module referenced in main.py passes C5",
+    "diff": "diff --git a/src/slug.py b/src/slug.py\nnew file mode 100644\n--- /dev/null\n+++ b/src/slug.py\n@@ -0,0 +1,2 @@\n+def slugify(text: str) -> str:\n+    return text.lower().replace(' ', '-')\ndiff --git a/src/main.py b/src/main.py\n--- a/src/main.py\n+++ b/src/main.py\n@@ -1 +1,2 @@\n+from slug import slugify\n+print(slugify('Hello World'))\n",
+    "configOverrides": { "enableUnwired": true },
+    "expectedStatus": "pass"
+  }
+]

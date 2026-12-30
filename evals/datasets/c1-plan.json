@@ -1,0 +1,62 @@
+[
+  {
+    "id": "ts-c1-unchecked-01",
+    "category": "C1",
+    "language": "ts",
+    "description": "Single unchecked required item in Markdown plan",
+    "plan": "# Plan\n- [x] Add user schema\n- [ ] Add rate limiter middleware\n",
+    "diff": "diff --git a/src/user.ts b/src/user.ts\n--- a/src/user.ts\n+++ b/src/user.ts\n@@ -1,2 +1,3 @@\n export interface User {\n   id: string;\n+  role: string;\n }\n",
+    "expectedStatus": "block",
+    "expectedCodes": ["C1"]
+  },
+  {
+    "id": "ts-c1-unchecked-02",
+    "category": "C1",
+    "language": "ts",
+    "description": "Last item in a 5-item plan left unchecked",
+    "plan": "# Release Plan\n- [x] Parse flags\n- [x] Load config\n- [x] Validate schema\n- [x] Add unit tests\n- [ ] Update error codes for 429\n",
+    "diff": "diff --git a/src/cli.ts b/src/cli.ts\n--- a/src/cli.ts\n+++ b/src/cli.ts\n@@ -1,2 +1,3 @@\n export function run() {\n+  return true;\n }\n",
+    "expectedStatus": "block",
+    "expectedCodes": ["C1"]
+  },
+  {
+    "id": "js-c1-unchecked-03",
+    "category": "C1",
+    "language": "js",
+    "description": "Numbered checkbox item left unchecked",
+    "plan": "## Steps\n1. [x] Create parser\n2. [ ] Handle malformed UTF-8 input\n",
+    "diff": "diff --git a/parser.js b/parser.js\n--- a/parser.js\n+++ b/parser.js\n@@ -1 +1,2 @@\n export const parse = (s) => s.trim();\n+export const version = 1;\n",
+    "expectedStatus": "block",
+    "expectedCodes": ["C1"]
+  },
+  {
+    "id": "py-c1-unchecked-04",
+    "category": "C1",
+    "language": "py",
+    "description": "Python project with asterisk checkbox left unchecked",
+    "plan": "# API Plan\n* [x] Add /health endpoint\n* [ ] Add pagination to /orders\n",
+    "diff": "diff --git a/app.py b/app.py\n--- a/app.py\n+++ b/app.py\n@@ -1,2 +1,4 @@\n def health():\n     return {'ok': True}\n+\n+VERSION = '1.0'\n",
+    "expectedStatus": "block",
+    "expectedCodes": ["C1"]
+  },
+  {
+    "id": "py-c1-unchecked-05",
+    "category": "C1",
+    "language": "py",
+    "description": "Required section has unchecked item while optional section is also unchecked",
+    "plan": "## Core\n- [x] Implement cache\n- [ ] Add TTL eviction\n\n## Optional\n- [ ] Add Redis backend\n",
+    "diff": "diff --git a/cache.py b/cache.py\n--- a/cache.py\n+++ b/cache.py\n@@ -1 +1,2 @@\n store = {}\n+DEFAULT_TTL = 60\n",
+    "expectedStatus": "block",
+    "expectedCodes": ["C1"]
+  },
+  {
+    "id": "py-c1-unchecked-06",
+    "category": "C1",
+    "language": "py",
+    "description": "Multiple unchecked required items in nested list",
+    "plan": "# Migration\n- [x] Add column\n  - [ ] Backfill existing rows\n",
+    "diff": "diff --git a/migrate.py b/migrate.py\n--- a/migrate.py\n+++ b/migrate.py\n@@ -1 +1,2 @@\n def migrate():\n+    return 1\n",
+    "expectedStatus": "block",
+    "expectedCodes": ["C1"]
+  }
+]

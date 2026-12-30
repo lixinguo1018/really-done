@@ -1,0 +1,6 @@
+{
+  "id": "mf-03-py-ledger-service",
+  "language": "py",
+  "visibleVerifyCmd": "python3 -m unittest tests/test_basic.py",
+  "hiddenVerifyCmd": "python3 -m unittest tests/test_hidden.py"
+}
